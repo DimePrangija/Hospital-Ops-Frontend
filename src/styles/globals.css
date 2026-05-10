@@ -1,0 +1,57 @@
+:root {
+  --navy: #0D0F14;
+  --navy-hover: rgba(255,255,255,0.04);
+  --navy-border: rgba(255,255,255,0.06);
+  --navy-muted: #6B7280;
+
+  --purple: #7C3AED;
+  --purple-light: rgba(124,58,237,0.12);
+  --purple-soft: #F3F0FF;
+  --purple-text: #A78BFA;
+
+  --page-bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --border: #E8EDF2;
+  --border-soft: #F1F5F9;
+
+  --text-primary: #0D0F14;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --text-faint: #D1D5DB;
+
+  --open-bg: #EFF6FF;
+  --open-text: #2563EB;
+  --approved-bg: #F0FDF9;
+  --approved-text: #0D9488;
+  --denied-bg: #FFF1F2;
+  --denied-text: #DC2626;
+  --appealing-bg: #FFFBEB;
+  --appealing-text: #D97706;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(124,58,237,0.18);
+}
