@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useNotifications } from "@/hooks/useNotifications";
 
 export default function NotificationsPage() {
-  const { notifications, unread, markAllRead } = useNotifications();
+  const { notifications, unread, markRead, markAllRead } = useNotifications();
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -32,25 +32,44 @@ export default function NotificationsPage() {
             </div>
           ) : (
             notifications.map((notification) => {
-              const target = notification.metadata?.claim_id ? `/claims` : "/notifications";
+              const target = notification.metadata?.claim_id ? `/claims` : undefined;
               return (
-                <Link
+                <div
                   key={notification.id}
-                  href={target}
-                  className={`block rounded-2xl border px-4 py-4 transition-colors ${
+                  className={`rounded-2xl border px-4 py-4 transition-colors ${
                     notification.read ? "border-[var(--border-soft)] bg-white" : "border-[var(--purple)] bg-[var(--purple-soft)]"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <div>
-                      <p className="font-semibold text-[var(--text-primary)]">{notification.message}</p>
-                      <p className="text-sm text-[var(--text-muted)]">{new Date(notification.created_at).toLocaleString()}</p>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3">
+                        {!notification.read && <span className="h-2 w-2 rounded-full bg-[#7C3AED]" />}
+                        {target ? (
+                          <Link href={target} className="font-semibold text-[var(--text-primary)] hover:underline">
+                            {notification.message}
+                          </Link>
+                        ) : (
+                          <p className="font-semibold text-[var(--text-primary)]">{notification.message}</p>
+                        )}
+                      </div>
+                      <p className="mt-2 text-sm text-[var(--text-muted)]">{new Date(notification.created_at).toLocaleString()}</p>
                     </div>
-                    <span className="text-xs uppercase tracking-wide text-[var(--text-secondary)]">
-                      {notification.read ? "Read" : "New"}
-                    </span>
+                    <div className="flex flex-col items-end gap-2 sm:flex-row sm:items-center">
+                      <span className="text-xs uppercase tracking-wide text-[var(--text-secondary)]">
+                        {notification.read ? "Read" : "New"}
+                      </span>
+                      {!notification.read ? (
+                        <button
+                          type="button"
+                          onClick={() => markRead(notification.id)}
+                          className="rounded-full border border-[#C4B5FD] bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#5B21B6] hover:bg-[#E0E7FF]"
+                        >
+                          Mark as read
+                        </button>
+                      ) : null}
+                    </div>
                   </div>
-                </Link>
+                </div>
               );
             })
           )}
